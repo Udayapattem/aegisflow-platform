@@ -1,0 +1,30 @@
+# === SECRETS & CREDENTIALS (NEVER COMMIT) ===
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials.json
+
+# === PYTHON & IDE ARTIFACTS ===
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+
+# === DATA & LAKEHOUSE FILES (NEVER PUSH DATA TO GIT) ===
+data/
+*.parquet
+*.csv
+*.avro
+*.orc
+*.duckdb
+*.duckdb.wal
+_delta_log/
+checkpoints/
+logs/
+*.log
