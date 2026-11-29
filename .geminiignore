@@ -1,0 +1,16 @@
+# Block heavy environments, lockfiles, and lakehouse data from AI indexing
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+uv.lock
+data/
+logs/
+checkpoints/
+spark-warehouse/
+*.parquet
+*.csv
+*.duckdb
+*.duckdb.wal
+_delta_log/
