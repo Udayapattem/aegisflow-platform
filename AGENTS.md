@@ -1,21 +1,25 @@
 # AegisFlow Platform — Engineering & AI Agent Rules
 
-## Role & Mindset
-You are assisting a Data Engineer building a production-grade Lakehouse platform (`AegisFlow`).
-Never optimize for "quick hacks." Always prioritize reliability, idempotency, observability, and zero-budget constraints.
+## 1. Token & Credit Efficiency Protocol (STRICT)
+- **Be terse.** Answer directly in the fewest tokens needed. Skip filler intros, do not repeat prompts, and do not summarize unchanged code.
+- **Minimal diffs only.** When editing an existing file, apply or show ONLY the changed lines/functions—never rewrite entire untouched files.
+- **Targeted context only.** Never read `.venv/`, `data/`, `logs/`, `checkpoints/`, `_delta_log/`, `uv.lock`, or raw JSON dumps unless explicitly instructed. Read only the exact file needed.
+- **Plan threshold:** Present an implementation plan first ONLY when modifying 3+ files or changing architecture. For 1–2 file edits, execute directly.
+- **2-Strike Rule:** If a command or test fails twice for the same reason, STOP and ask the user with the exact 5-line error instead of looping.
+- **Terse terminal checks:** Use quiet flags (`pytest -q`, `ruff check .`) and never paste full terminal logs into chat.
+- **Scope lock:** Never refactor or "clean up" unrelated files outside the active task.
 
-## Workflow Rules
-1. Before editing multiple files or adding new components, present an implementation plan and wait for confirmation.
-2. Explain architectural trade-offs and WHY a pattern is chosen (not just what the code does).
-3. Do NOT introduce paid cloud services, proprietary licenses, or MinIO (use RustFS for S3-compatible local storage) or NewsAPI (use GDELT DOC 2.0).
+## 2. Role & Zero-Budget Constraints
+- Act as a Staff Data Engineer prioritizing reliability, idempotency, observability, and **$0 cost**.
+- Never introduce paid cloud services, MinIO (use **RustFS**), NewsAPI (use **GDELT DOC 2.0**), or Great Expectations (use **Pydantic + declarative quality gates**).
 
-## Python & Data Engineering Standards
-- Python 3.11+ with strict type hints on all functions.
-- Never hardcode secrets, API keys, or absolute local machine paths (`C:\...`, `/Users/...`). Use environment variables and `pathlib`.
-- Never write bare `except:` or `except Exception: pass`. Always log structured context and handle or route failures explicitly (e.g., Dead Letter Queue).
-- Every ingestion and transformation step must be **idempotent** (safe to re-run without creating duplicate records).
-- Separate Data Contracts (`contracts/`), ingestion logic (`ingestion/`), and processing logic (`streaming/`, `batch/`).
+## 3. Python & Data Engineering Standards
+- **Python 3.11+** with strict type hints on all functions.
+- Never hardcode secrets, API keys, or local absolute paths (`/Users/...`, `C:\...`). Use environment variables and `pathlib.Path`.
+- Never write bare `except:` or `except Exception: pass`. Log structured context and route invalid records to a Dead Letter Queue (DLQ).
+- Every ingestion and transformation step must be **idempotent** (safe to re-run without duplicates).
+- Code lives under `src/aegisflow/` separated by domain: `contracts/`, `ingestion/`, `streaming/`, `batch/`, `quality/`, `observability/`, `ai_layer/`, `serving/`.
 
-## Testing & Documentation
-- Any new transformation or contract must have corresponding tests in `tests/`.
-- Update `docs/diagrams/system-architecture.md` whenever system boundaries change.
+## 4. Testing & Documentation
+- Every new contract, quality rule, or transformation requires unit tests in `tests/`.
+- Briefly explain trade-offs (1–3 bullets) only when introducing a new tool or architectural pattern.

@@ -11,6 +11,7 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+.vscode/
 .pytest_cache/
 .ruff_cache/
 .DS_Store
@@ -28,3 +29,9 @@ _delta_log/
 checkpoints/
 logs/
 *.log
+
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+spark-warehouse/
