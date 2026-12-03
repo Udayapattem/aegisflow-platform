@@ -1,0 +1,138 @@
+{
+  "$defs": {
+    "DisruptionCategory": {
+      "description": "Normalized disruption taxonomy shared across all downstream marts.",
+      "enum": [
+        "seismic",
+        "weather",
+        "cyber",
+        "geopolitical",
+        "logistics"
+      ],
+      "title": "DisruptionCategory",
+      "type": "string"
+    },
+    "EventSource": {
+      "description": "Approved upstream event producers.",
+      "enum": [
+        "usgs_earthquake",
+        "open_meteo",
+        "noaa_alert",
+        "cisa_kev",
+        "gdelt_news",
+        "erp_simulator"
+      ],
+      "title": "EventSource",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Strict internal event envelope published to Redpanda and Bronze Delta tables.",
+  "properties": {
+    "attributes": {
+      "additionalProperties": true,
+      "title": "Attributes",
+      "type": "object"
+    },
+    "category": {
+      "$ref": "#/$defs/DisruptionCategory"
+    },
+    "country_code": {
+      "anyOf": [
+        {
+          "maxLength": 2,
+          "minLength": 2,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Country Code"
+    },
+    "event_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Event Id",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "maxLength": 64,
+      "minLength": 64,
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "ingested_at": {
+      "format": "date-time",
+      "title": "Ingested At",
+      "type": "string"
+    },
+    "latitude": {
+      "anyOf": [
+        {
+          "maximum": 90.0,
+          "minimum": -90.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latitude"
+    },
+    "longitude": {
+      "anyOf": [
+        {
+          "maximum": 180.0,
+          "minimum": -180.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Longitude"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "severity": {
+      "description": "1=Info, 5=Critical global impact",
+      "maximum": 5,
+      "minimum": 1,
+      "title": "Severity",
+      "type": "integer"
+    },
+    "source": {
+      "$ref": "#/$defs/EventSource"
+    },
+    "title": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_id",
+    "idempotency_key",
+    "source",
+    "category",
+    "severity",
+    "title",
+    "occurred_at"
+  ],
+  "title": "CanonicalDisruptionEvent",
+  "type": "object"
+}

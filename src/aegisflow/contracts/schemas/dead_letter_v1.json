@@ -1,0 +1,60 @@
+{
+  "$defs": {
+    "EventSource": {
+      "description": "Approved upstream event producers.",
+      "enum": [
+        "usgs_earthquake",
+        "open_meteo",
+        "noaa_alert",
+        "cisa_kev",
+        "gdelt_news",
+        "erp_simulator"
+      ],
+      "title": "EventSource",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Quarantine contract for payloads that fail validation or drift from expected schemas.",
+  "properties": {
+    "error_detail": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Error Detail",
+      "type": "string"
+    },
+    "error_type": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Error Type",
+      "type": "string"
+    },
+    "failed_at": {
+      "format": "date-time",
+      "title": "Failed At",
+      "type": "string"
+    },
+    "raw_payload": {
+      "additionalProperties": true,
+      "title": "Raw Payload",
+      "type": "object"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/EventSource"
+    }
+  },
+  "required": [
+    "source",
+    "error_type",
+    "error_detail",
+    "raw_payload"
+  ],
+  "title": "DeadLetterEvent",
+  "type": "object"
+}
