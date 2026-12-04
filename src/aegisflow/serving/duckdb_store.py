@@ -396,3 +396,23 @@ class DuckDBLandingStore:
             )
             for r in rows
         ]
+
+    def sync_gold_parquet_marts(
+        self, export_dir: Path = Path("data/gold_exports")
+    ) -> dict[str, int]:
+        """Load Spark-exported Gold Parquet marts into DuckDB serving tables."""
+        mart_names = ("shipment_exposure", "cyber_exposure", "hub_risk_scores")
+        counts: dict[str, int] = {}
+
+        with self._connect() as conn:
+            for mart in mart_names:
+                glob_path = (export_dir / mart / "*.parquet").as_posix()
+                table_name = f"gold_{mart}"
+                conn.execute(
+                    f"CREATE OR REPLACE TABLE {table_name} AS SELECT * FROM read_parquet(?);",
+                    [glob_path],
+                )
+                row_count = conn.execute(f"SELECT COUNT(*) FROM {table_name};").fetchone()
+                counts[table_name] = int(row_count[0]) if row_count else 0
+
+        return counts
