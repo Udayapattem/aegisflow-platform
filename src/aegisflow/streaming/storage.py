@@ -40,6 +40,18 @@ class ObjectStorageConfig:
         """Return s3a:// URI for Spark Structured Streaming Bronze offset checkpoints."""
         return f"s3a://{self.bucket_name}/checkpoints/bronze_disruptions"
 
+    def silver_disruptions_uri(self) -> str:
+        """Return s3a:// URI for the deduplicated, H3-indexed Silver Delta table."""
+        return f"s3a://{self.bucket_name}/silver/disruptions"
+
+    def silver_quarantine_uri(self) -> str:
+        """Return s3a:// URI for malformed Bronze rows routed to Silver quarantine."""
+        return f"s3a://{self.bucket_name}/silver/quarantine"
+
+    def silver_checkpoint_uri(self) -> str:
+        """Return s3a:// URI for Silver Structured Streaming checkpoints."""
+        return f"s3a://{self.bucket_name}/checkpoints/silver_disruptions"
+
 
 def create_s3_client(config: ObjectStorageConfig) -> Any:
     """Build a boto3 S3 client configured with path-style addressing for RustFS."""
