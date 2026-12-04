@@ -11,6 +11,7 @@ dependencies = [
     { name = "confluent-kafka" },
     { name = "delta-spark" },
     { name = "duckdb" },
+    { name = "h3" },
     { name = "httpx" },
     { name = "pydantic" },
     { name = "pyspark" },
@@ -29,6 +30,7 @@ requires-dist = [
     { name = "confluent-kafka", specifier = ">=2.6.0,<3.0.0" },
     { name = "delta-spark", specifier = ">=3.2.0,<3.4.0" },
     { name = "duckdb", specifier = ">=1.1.0,<2.0.0" },
+    { name = "h3", specifier = ">=4.1.0,<5.0.0" },
     { name = "httpx", specifier = ">=0.28.0,<1.0.0" },
     { name = "pydantic", specifier = ">=2.10.0,<3.0.0" },
     { name = "pyspark", specifier = ">=3.5.0,<3.6.0" },
@@ -158,6 +160,20 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/01/ee/02a2c011bdab74c6fb3c75474d40b3052059d95df7e73351460c8588d963/h11-0.16.0.tar.gz", hash = "sha256:4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1", size = 101250, upload-time = "2025-04-24T03:35:25.427Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl", hash = "sha256:63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86", size = 37515, upload-time = "2025-04-24T03:35:24.344Z" },
+]
+
+[[package]]
+name = "h3"
+version = "4.5.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/0f/a8/307aba523fae45079c7e940ec394ffc81ffe9231f07a982ca97f73b2fa36/h3-4.5.1.tar.gz", hash = "sha256:be7fd86fcf742d23c7e7e249b5a416b5cb36ecc2b2169c585f7d7a17df7f7e66", size = 182858, upload-time = "2026-11-18T20:36:00.935Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ca/e6/2412f71036b0b571aa7439e5d09f05a2261527cf19da22167a70913c5d1c/h3-4.5.1-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:5a1de453bd7d285a4064a084528c6f2b77d569ff939322a44823882a5710da1a", size = 876598, upload-time = "2026-11-18T20:35:09.6Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/0c/39048da50b77cc42c323f1345aad197c5ada313fd6aa9aaf1525b6d431ed/h3-4.5.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:d04995d00f422742d62011b2aa1d3e5ff478a9879ca0a90ede6f90dda4343629", size = 1054243, upload-time = "2026-11-18T20:35:11.026Z" },
+    { url = "https://files.pythonhosted.org/packages/a5/98/8589bfae9dec59de15879b0f06896a7e49287dc184ee1e43f8beb45a409f/h3-4.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:3cbe6730287439aec00bb6daa9da8a87dbdcbdf8a79bc90160f8daaf412bb91c", size = 1097590, upload-time = "2026-11-18T20:35:12.355Z" },
+    { url = "https://files.pythonhosted.org/packages/a2/91/b6e1a0d1c11ee90d243560677a6ec579cc9bf19cbbba0d9a9d0b658be4fa/h3-4.5.1-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:0c9419106e1d795e2ab5d08921f2123f1e7b05bda25993bc378f6291a67598e3", size = 1107507, upload-time = "2026-11-18T20:35:13.54Z" },
+    { url = "https://files.pythonhosted.org/packages/d5/cb/98dd745a893584f67c47f746a90f329cb2ddf4c4e4311fcc6a024ef88044/h3-4.5.1-cp311-cp311-win_amd64.whl", hash = "sha256:896b5a72b38289e79ab82f48fb0c357440450bc56e1327a9313e26e206ced397", size = 842627, upload-time = "2026-11-18T20:35:14.676Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/6b/a8122445fd36c0d25374047cf7c217985fa1cf12aee69a9f5a07c4ed55c1/h3-4.5.1-cp311-cp311-win_arm64.whl", hash = "sha256:b1b6a1d0bf2f91f11cf8b4dea4bbdd000ace3999fceb298ead9fb8fdc90a4bc3", size = 775326, upload-time = "2026-11-18T20:35:15.751Z" },
 ]
 
 [[package]]
