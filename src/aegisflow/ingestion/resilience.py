@@ -89,9 +89,9 @@ class FetchResult:
     """Structured HTTP response supporting 304 Not Modified conditional polling."""
 
     modified: bool
-    payload: dict[str, Any] | None
-    etag: str | None
-    last_modified: str | None
+    payload: Any = None
+    etag: str | None = None
+    last_modified: str | None = None
 
 
 @retry(
