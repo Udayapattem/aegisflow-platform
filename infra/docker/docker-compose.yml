@@ -29,10 +29,10 @@ services:
       - 0M
       - --default-log-level=info
     ports:
-      - "18081:18081" # Schema Registry (Mac host)
-      - "18082:18082" # HTTP Proxy (Mac host)
-      - "19092:19092" # Kafka API (Mac host)
-      - "19644:9644"  # Admin API (Mac host)
+      - "18081:18081"
+      - "18082:18082"
+      - "19092:19092"
+      - "19644:9644"
     volumes:
       - redpanda_data:/var/lib/redpanda/data
     networks:
@@ -59,8 +59,28 @@ services:
     networks:
       - aegisflow-net
 
+  rustfs:
+    image: rustfs/rustfs:latest
+    container_name: aegisflow-rustfs
+    environment:
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_ACCESS_KEY: ${AEGISFLOW_S3_ACCESS_KEY:-aegisflow_dev_key}
+      RUSTFS_SECRET_KEY: ${AEGISFLOW_S3_SECRET_KEY:-aegisflow_dev_secret_2026}
+      RUSTFS_OBS_LOGGER_LEVEL: error
+    ports:
+      - "9000:9000" # S3 API endpoint
+      - "9001:9001" # RustFS Web Console
+    volumes:
+      - rustfs_data:/data
+    command: ["/data"]
+    networks:
+      - aegisflow-net
+
 volumes:
   redpanda_data:
+  rustfs_data:
 
 networks:
   aegisflow-net:
