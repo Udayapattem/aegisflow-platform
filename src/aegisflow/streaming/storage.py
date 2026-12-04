@@ -52,6 +52,26 @@ class ObjectStorageConfig:
         """Return s3a:// URI for Silver Structured Streaming checkpoints."""
         return f"s3a://{self.bucket_name}/checkpoints/silver_disruptions"
 
+    def silver_suppliers_uri(self) -> str:
+        """Return s3a:// URI for H3-indexed Tier-1 enterprise supplier master data."""
+        return f"s3a://{self.bucket_name}/silver/enterprise_suppliers"
+
+    def silver_shipments_uri(self) -> str:
+        """Return s3a:// URI for H3-indexed active freight shipment telemetry."""
+        return f"s3a://{self.bucket_name}/silver/enterprise_shipments"
+
+    def gold_shipment_exposure_uri(self) -> str:
+        """Return s3a:// URI for Gold shipment-level blast-radius exposure mart."""
+        return f"s3a://{self.bucket_name}/gold/shipment_exposure"
+
+    def gold_cyber_exposure_uri(self) -> str:
+        """Return s3a:// URI for Gold supplier CISA KEV cyber exposure mart."""
+        return f"s3a://{self.bucket_name}/gold/cyber_exposure"
+
+    def gold_hub_risk_uri(self) -> str:
+        """Return s3a:// URI for Gold global chokepoint composite risk scorecard."""
+        return f"s3a://{self.bucket_name}/gold/hub_risk_scores"
+
 
 def create_s3_client(config: ObjectStorageConfig) -> Any:
     """Build a boto3 S3 client configured with path-style addressing for RustFS."""
