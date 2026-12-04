@@ -9,10 +9,13 @@ description = "Autonomous Global Supply Chain & Disruption Risk Intelligence Pla
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = [
+    "boto3>=1.35.0,<2.0.0",
     "confluent-kafka>=2.6.0,<3.0.0",
+    "delta-spark>=3.2.0,<3.4.0",
     "duckdb>=1.1.0,<2.0.0",
     "httpx>=0.28.0,<1.0.0",
     "pydantic>=2.10.0,<3.0.0",
+    "pyspark>=3.5.0,<3.6.0",
     "tenacity>=9.0.0,<10.0.0",
 ]
 
