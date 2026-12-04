@@ -99,7 +99,7 @@ class FetchResult:
         (httpx.TimeoutException, httpx.TransportError, TransientHTTPError)
     ),
     stop=stop_after_attempt(3),
-    wait=wait_exponential_jitter(initial=0.5, max=8.0),
+    wait=wait_exponential_jitter(initial=1.5, max=10.0),
     reraise=True,
 )
 async def _get_with_retry(
@@ -111,6 +111,8 @@ async def _get_with_retry(
     response = await client.get(url, headers=headers)
     if response.status_code == 429 or response.status_code >= 500:
         raise TransientHTTPError(response.status_code, response.text[:200])
+    if response.status_code == 200 and "please limit requests" in response.text.lower():
+        raise TransientHTTPError(429, "Upstream returned HTTP 200 plain-text throttle message")
     return response
 
 
