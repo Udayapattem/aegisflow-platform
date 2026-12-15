@@ -78,9 +78,47 @@ services:
     networks:
       - aegisflow-net
 
+  pushgateway:
+    image: prom/pushgateway:latest
+    container_name: aegisflow-pushgateway
+    ports:
+      - "9091:9091"
+    networks:
+      - aegisflow-net
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: aegisflow-prometheus
+    depends_on:
+      - pushgateway
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    networks:
+      - aegisflow-net
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: aegisflow-grafana
+    depends_on:
+      - prometheus
+    environment:
+      GF_SECURITY_ADMIN_USER: ${AEGISFLOW_GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${AEGISFLOW_GRAFANA_PASSWORD:-admin}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - aegisflow-net
+
 volumes:
   redpanda_data:
   rustfs_data:
+  grafana_data:
 
 networks:
   aegisflow-net:
