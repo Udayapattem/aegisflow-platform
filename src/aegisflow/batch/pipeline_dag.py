@@ -1,4 +1,4 @@
-"""End-to-end Lakehouse DAG orchestrator unifying Ingestion, Streaming, Gold, Quality & Maintenance."""
+"""End-to-end Lakehouse DAG unifying Ingestion, Streaming, Gold, Quality, and Maintenance."""
 
 import argparse
 import asyncio
