@@ -12,12 +12,20 @@ def build_spark_conf_map(
     *,
     shuffle_partitions: int = 4,
 ) -> dict[str, str]:
-    """Return deterministic Spark + Delta + RustFS S3A configuration key-value pairs."""
+    """Return deterministic Spark + Delta + AQE + RustFS S3A configuration key-value pairs."""
     ssl_enabled = "true" if storage_config.endpoint_url.startswith("https://") else "false"
     return {
         "spark.sql.extensions": "io.delta.sql.DeltaSparkSessionExtension",
         "spark.sql.catalog.spark_catalog": "org.apache.spark.sql.delta.catalog.DeltaCatalog",
         "spark.sql.shuffle.partitions": str(shuffle_partitions),
+        # Adaptive Query Execution (AQE) tunes shuffle partitions & join strategies at runtime
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.adaptive.coalescePartitions.enabled": "true",
+        "spark.sql.adaptive.skewJoin.enabled": "true",
+        # Delta Lake Lakehouse optimizations
+        "spark.databricks.delta.optimizeWrite.enabled": "true",
+        "spark.databricks.delta.autoCompact.enabled": "true",
+        # S3A object storage configuration for RustFS
         "spark.hadoop.fs.s3a.endpoint": storage_config.endpoint_url,
         "spark.hadoop.fs.s3a.access.key": storage_config.access_key,
         "spark.hadoop.fs.s3a.secret.key": storage_config.secret_key,
