@@ -1,4 +1,4 @@
-.PHONY: up down lint test run-dag maintain
+.PHONY: up down lint test run-dag maintain ui
 
 up:
 	docker compose -f infra/docker/docker-compose.yml up -d
@@ -18,3 +18,6 @@ run-dag:
 
 maintain:
 	uv run python -m aegisflow.batch.maintenance
+
+ui:
+	uv run streamlit run src/aegisflow/serving/dashboard.py
